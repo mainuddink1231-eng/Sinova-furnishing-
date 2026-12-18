@@ -536,12 +536,12 @@ function updateLightbox(){
   document.getElementById("lightboxCounter").textContent =
     (lightboxIndex+1) + " / " + lightboxPhotos.length;
 }
-
 function closeLightbox(){
   document.getElementById("lightbox").classList.remove("show");
   document.body.style.overflow = "";
   document.getElementById("lightboxImage").classList.remove("zoomed");
 }
+
 
 function changeLightbox(direction){
   if(!lightboxPhotos.length) return;
