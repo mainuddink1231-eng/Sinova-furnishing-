@@ -1,147 +1,625 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sinova Furnishing | Premium Interiors</title>
-<meta name="theme-color" content="#0b0b0b">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f0e8">
+<title>SINOVA FURNISHING | Luxury Interiors Pune</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--gold:#d7ad55;--bg:#080808;--card:#121212;--muted:#aaa;--line:#282828}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{max-width:1100px;margin:auto;padding:0 18px}
-header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:2px}.brand span{color:var(--gold)}
-.navlinks{display:flex;gap:18px;font-size:14px;color:#ddd}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #3b3b3b;border-radius:999px;padding:11px 17px;background:#151515;color:#fff;font-weight:700;cursor:pointer}.gold{background:var(--gold);color:#111;border-color:var(--gold)}
-.hero{padding:76px 0 55px;text-align:center;background:radial-gradient(circle at 50% 0,#3b2b12 0,transparent 40%)}
-.kicker{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(38px,8vw,76px);line-height:1.02;margin:15px 0}.hero p{max-width:650px;margin:0 auto 25px;color:#c5c5c5;line-height:1.6}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-section{padding:48px 0}.title{text-align:center;margin-bottom:25px}.title h2{margin:5px 0;font-size:30px}.title p{color:var(--muted)}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cat{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#161616,#0e0e0e);cursor:pointer}.cat b{display:block;margin-bottom:7px}.cat small{color:#999}
-.gallerybar{display:flex;gap:9px;overflow:auto;padding:4px 0 15px}.chip{white-space:nowrap;padding:9px 14px;border-radius:999px;border:1px solid #333;background:#111;color:#ccc;cursor:pointer}.chip.active{background:var(--gold);color:#111;border-color:var(--gold)}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.photo{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#151515;border:1px solid #242424}.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.empty{text-align:center;color:#888;border:1px dashed #333;border-radius:18px;padding:40px}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:15px}.contactbox{border:1px solid var(--line);border-radius:18px;padding:22px;background:#101010}.contactbox h3{margin-top:0}.contactbox a{display:block;padding:8px 0;color:#ddd}
-footer{border-top:1px solid var(--line);padding:28px 0;color:#888;text-align:center;font-size:13px}
-#ownerPanel{display:none}.panel{border:1px solid #3a2c13;background:#100f0c;border-radius:20px;padding:22px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field,select{width:100%;padding:13px;border-radius:12px;border:1px solid #333;background:#0b0b0b;color:#fff}.uploadbox{border:1px dashed #5a4826;border-radius:16px;padding:22px;margin-top:12px}.status{margin-top:10px;color:#c9a95d;min-height:20px}.ownerphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.ownerphoto{position:relative}.ownerphoto img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.del{position:absolute;right:6px;top:6px;background:#b33;color:#fff;border:0;border-radius:8px;padding:6px 9px;cursor:pointer}
-@media(max-width:760px){.navlinks{display:none}.ownerTop{display:block;margin-top:14px}.ownerTop .btn{width:100%;text-align:center}.categories{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.contact,.formrow{grid-template-columns:1fr}.ownerphotos{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:430px){.wrap{padding:0 14px}.hero{padding-top:55px}.categories{gap:9px}.cat{padding:17px}.gallery{gap:9px}}
+:root{
+--cream:#f4f0e8;
+--paper:#fffdf8;
+--ink:#25231f;
+--muted:#77736b;
+--gold:#b89559;
+--dark:#22211e;
+--line:#e5ded2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
+.serif{font-family:'Playfair Display',serif}
+
+/* WELCOME SCREEN */
+#welcome{
+position:fixed;inset:0;z-index:99999;
+display:flex;align-items:center;justify-content:center;
+text-align:center;color:white;
+background:linear-gradient(rgba(20,18,15,.58),rgba(20,18,15,.7)),
+url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=90') center/cover;
+transition:opacity .8s,visibility .8s;
+}
+#welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-content{padding:25px;animation:welcomeIn 1.2s ease both}
+@keyframes welcomeIn{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:translateY(0)}
+}
+.welcome-small{font-size:11px;letter-spacing:5px;color:#e5ca98}
+.welcome-logo{
+font-family:'Playfair Display',serif;
+font-size:clamp(38px,8vw,76px);
+letter-spacing:3px;margin:22px 0 12px;
+}
+.welcome-logo span{color:#d8b777}
+.welcome-line{width:65px;height:1px;background:#d8b777;margin:22px auto}
+.welcome-tag{font-family:'Playfair Display',serif;font-size:clamp(19px,3vw,27px);font-style:italic}
+.welcome-content p{max-width:530px;line-height:1.9;color:#eee;margin:22px auto 30px;font-size:14px}
+.enter-btn{
+background:#c5a36a;color:#171511;border:0;
+padding:16px 30px;letter-spacing:2px;font-size:11px;
+font-weight:700;cursor:pointer;
+}
+.skip-btn{display:block;margin:20px auto 0;background:none;border:0;color:#ddd;font-size:11px;cursor:pointer}
+
+/* HEADER */
+.topbar{background:var(--dark);color:#e8dfd0;text-align:center;padding:9px;font-size:10px;letter-spacing:2px}
+header{position:sticky;top:0;z-index:100;background:rgba(244,240,232,.96);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:'Playfair Display',serif;font-size:25px;font-weight:700;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:30px;font-size:13px}
+.navlinks a:hover{color:var(--gold)}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 23px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:11px;letter-spacing:1px;font-weight:700;cursor:pointer}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:white}
+
+/* HERO */
+.hero{
+min-height:650px;position:relative;display:flex;align-items:center;color:white;
+background:linear-gradient(90deg,rgba(20,19,16,.76),rgba(20,19,16,.12)),
+url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90') center/cover;
+}
+.hero-content{max-width:680px;padding:100px 0}
+.eyebrow{font-size:11px;letter-spacing:4px;color:#b89559;font-weight:700}
+.hero .eyebrow{color:#d9bd8b}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,7vw,88px);line-height:1.04;font-weight:500;margin:24px 0}
+.hero h1 span{color:#d9bd8b}
+.hero p{color:#eee9e0;max-width:510px;font-size:15px;line-height:1.9;margin-bottom:30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn{border-color:white;color:white}
+.hero .btn.gold{border-color:var(--gold)}
+
+/* SECTIONS */
+.section{padding:100px 0}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head h2{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,52px);font-weight:500;margin:12px 0}
+.section-head p{color:var(--muted);max-width:590px;margin:0 auto;line-height:1.8;font-size:14px}
+
+/* SERVICES */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{position:relative;min-height:310px;overflow:hidden;background:#ddd;color:white}
+.service img{width:100%;height:100%;min-height:310px;object-fit:cover;transition:transform .7s}
+.service:hover img{transform:scale(1.07)}
+.service:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 75%)}
+.service-info{position:absolute;z-index:2;bottom:25px;left:25px;right:25px}
+.service-info h3{font-family:'Playfair Display',serif;font-size:27px;font-weight:500;margin:0 0 8px}
+.service-info span{font-size:10px;letter-spacing:2px;color:#e4d1ae}
+
+/* ABOUT */
+.about{background:var(--paper)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:65px}
+.about-image img{width:100%;height:490px;object-fit:cover}
+.about-copy h2{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,55px);font-weight:500;line-height:1.15;margin:18px 0}
+.about-copy p{color:var(--muted);font-size:14px;line-height:2}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.feature{border-top:1px solid var(--line);padding-top:16px}
+.feature b{display:block;font-size:13px;margin-bottom:6px}
+.feature small{color:var(--muted);line-height:1.6}
+
+/* GALLERY */
+.gallery-section{background:#eeeadf}
+.gallerybar{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:30px}
+.chip{border:1px solid #d4ccbd;background:transparent;padding:11px 18px;border-radius:30px;cursor:pointer;color:var(--ink);font-size:12px}
+.chip.active,.chip:hover{background:var(--dark);color:white;border-color:var(--dark)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.photo{aspect-ratio:4/3;overflow:hidden;background:#e0d9cb}
+.photo img{width:100%;height:100%;object-fit:cover}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted);border:1px dashed #c9beac}
 </style>
 <style>
-.ownerFloat{position:fixed;right:16px;bottom:18px;z-index:9999;background:#d9ad61;color:#111;border:1px solid #f0cc87;border-radius:999px;padding:11px 16px;font-weight:800;text-decoration:none;box-shadow:0 8px 25px rgba(0,0,0,.35)}
-@media(max-width:760px){.ownerFloat{right:12px;bottom:14px;padding:10px 14px;font-size:14px}}
+/* RESPONSIVE */
+@media(max-width:800px){
+.navlinks{display:none}
+.nav{min-height:70px}
+.services{grid-template-columns:repeat(2,1fr)}
+.about-grid{grid-template-columns:1fr;gap:35px}
+.about-image img{height:350px}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.hero{min-height:570px}
+.hero-content{padding:75px 0}
+}
+@media(max-width:520px){
+.wrap{width:calc(100% - 30px)}
+.services{grid-template-columns:1fr}
+.gallery{grid-template-columns:1fr 1fr;gap:9px}
+.section{padding:70px 0}
+.features{gap:10px}
+.feature small{font-size:10px}
+.logo{font-size:21px}
+.hero h1{font-size:49px}
+}
+
+/* CONTACT AND FOOTER */
+.cta{background:var(--dark);color:white;text-align:center;padding:75px 20px}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(35px,5vw,55px);font-weight:500}
+.cta p{color:#ddd;line-height:1.8}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.contact-box{background:var(--paper);padding:30px}
+.contact-box h3{font-family:'Playfair Display',serif;font-size:25px}
+.contact-box p{color:var(--muted);line-height:1.9;font-size:14px}
+.contact-box a{color:var(--gold)}
+footer{background:var(--dark);color:#eee;padding:35px 0;text-align:center;font-size:12px;line-height:2}
+.owner-float{position:fixed;bottom:20px;right:18px;z-index:500;background:var(--gold);color:white;border:0;padding:13px 18px;cursor:pointer;font-size:12px}
+.owner-panel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:10000;overflow:auto;padding:20px}
+.owner-panel.show{display:block}
+.owner-card{background:var(--paper);max-width:650px;margin:30px auto;padding:25px}
+.owner-card input,.owner-card select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid var(--line)}
+.owner-card button{margin:5px 5px 5px 0}
+.owner-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.owner-photo{position:relative}
+.owner-photo img{width:100%;height:110px;object-fit:cover}
+.owner-photo button{width:100%;font-size:11px;padding:8px;background:#8c3028;color:white;border:0}
+.status{font-size:13px;color:var(--muted);margin:10px 0}
+@media(max-width:600px){
+.contact-grid{grid-template-columns:1fr}
+.owner-photos{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
-<body><a class="ownerFloat" href="#owner">🔐 Owner Login</a>
-<header><div class="wrap nav">
-  <div class="brand">SINOVA <span>FURNISHING</span></div>
-  <div class="navlinks"><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
-  <a class="btn" href="#owner">Owner Login</a>
-</div></header>
 
-<main>
-<section class="hero"><div class="wrap">
-  <div class="kicker">DESIGN BEYOND IMAGINATION</div>
-  <h1>We design YOUR<br><span style="color:var(--gold)">DREAM SPACE</span></h1>
-  <p>Premium curtains, blinds, wallpapers, PVC flooring, mattresses, sofas and décor for beautiful homes and spaces in Pune.</p>
-  <div class="actions"><a class="btn gold" href="tel:+918862057422">Call Moin</a><a class="btn" href="https://wa.me/918862057422" target="_blank">WhatsApp</a></div>
-  <div style="margin-top:16px"><a class="btn" href="#owner">🔐 Owner Login</a></div>
-</div></section>
+<body>
 
-<section id="services"><div class="wrap"><div class="title"><div class="kicker">OUR SERVICES</div><h2>Everything for your space</h2></div>
-<div class="categories" id="categories"></div></div></section>
+<!-- WELCOME SCREEN -->
+<div id="welcome">
+  <div class="welcome-content">
+    <div class="welcome-small">WELCOME TO</div>
+    <div class="welcome-logo">SINOVA <span>FURNISHING</span></div>
+    <div class="welcome-line"></div>
+    <div class="welcome-tag">Where Elegance Meets Comfort</div>
+    <p>Your home deserves more than beautiful interiors. It deserves a feeling of luxury. Let’s create a space that feels truly yours.</p>
+    <button class="enter-btn" onclick="closeWelcome()">DISCOVER THE COLLECTION</button>
+    <button class="skip-btn" onclick="closeWelcome()">Skip</button>
+  </div>
+</div>
 
-<section id="gallery"><div class="wrap"><div class="title"><div class="kicker">CUSTOMER GALLERY</div><h2>Our latest work</h2><p>Photos uploaded by the owner appear here automatically.</p></div>
-<div class="gallerybar" id="chips"></div><div class="gallery" id="galleryGrid"><div class="empty">Loading gallery…</div></div></div></section>
+<div class="topbar">DESIGN BEYOND IMAGINATION · SERVING ALL AREAS OF PUNE</div>
 
-<section id="contact"><div class="wrap"><div class="title"><div class="kicker">GET IN TOUCH</div><h2>Let’s design your space</h2></div>
-<div class="contact">
-<div class="contactbox"><h3>Contact</h3><a href="tel:+918862057422">Moin — 8862057422</a><a href="tel:+919764015721">Shamshuddin — 9764015721</a><a href="tel:+918669248423">8669248423</a><a href="mailto:sinovafurnishing@gmail.com">sinovafurnishing@gmail.com</a></div>
-<div class="contactbox"><h3>Visit</h3><div>Sayyad Nagar, Hadapsar<br>Pune 28, Lane 22A</div><br><a class="btn gold" href="https://wa.me/918862057422" target="_blank">Chat on WhatsApp</a></div>
-</div></div></section>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">SINOVA <span>FURNISHING</span></a>
+    <nav class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn gold" href="https://wa.me/918862057422">GET IN TOUCH</a>
+  </div>
+</header>
 
-<section id="owner"><div class="wrap"><div class="title"><div class="kicker">PRIVATE AREA</div><h2>Owner Login</h2><p>Only the owner account can upload or delete gallery photos.</p></div>
-<div class="panel">
-<div id="loginBox"><div class="formrow"><input class="field" id="email" type="email" placeholder="Owner email"><input class="field" id="password" type="password" placeholder="Password"></div><br><button class="btn gold" id="loginBtn">Login</button><div class="status" id="loginStatus"></div></div>
-<div id="ownerPanel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><b>Manage Gallery</b><button class="btn" id="logoutBtn">Logout</button></div>
-<div class="uploadbox"><div class="formrow"><select id="category"></select><input class="field" id="files" type="file" accept="image/*" multiple></div><br><button class="btn gold" id="uploadBtn">Upload Photos</button><div class="status" id="uploadStatus"></div></div>
-<div class="ownerphotos" id="ownerPhotos"></div></div>
-</div></div></section>
-</main>
-<footer>© <span id="year"></span> Sinova Furnishing • Design Beyond Imagination</footer>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="eyebrow">DESIGN BEYOND IMAGINATION</div>
+      <h1>Make Your Home <span>Beautiful.</span></h1>
+      <p>Discover elegant furnishing solutions designed to bring comfort, beauty and personality into every corner of your home.</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="#services">EXPLORE SERVICES</a>
+        <a class="btn" href="https://wa.me/918862057422">WHATSAPP US</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">WHAT WE OFFER</div>
+      <h2>Our Services</h2>
+      <p>Thoughtfully selected furnishing solutions to transform your spaces.</p>
+    </div>
+
+    <div class="services">
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85" alt="Curtains">
+        <div class="service-info"><h3>Curtains</h3><span>ELEGANCE & COMFORT</span></div>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85" alt="Blinds">
+        <div class="service-info"><h3>Blinds</h3><span>STYLE & PRIVACY</span></div>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85" alt="Wallpaper">
+        <div class="service-info"><h3>Wallpaper</h3><span>WALLS WITH CHARACTER</span></div>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="PVC flooring">
+        <div class="service-info"><h3>PVC Flooring</h3><span>BEAUTIFUL FOUNDATIONS</span></div>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85" alt="Sofa">
+        <div class="service-info"><h3>Sofa</h3><span>RELAX IN STYLE</span></div>
+      </div>
+      <div class="service">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85" alt="Mattress">
+        <div class="service-info"><h3>Mattress</h3><span>COMFORT EVERY NIGHT</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=90" alt="Luxury interior">
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">ABOUT SINOVA</div>
+      <h2>Beautiful Spaces. Better Living.</h2>
+      <p>At SINOVA FURNISHING, we believe every home should reflect its own personality. We bring together style, comfort and quality to help create spaces you love.</p>
+      <p>From curtains and blinds to wallpaper and flooring, we offer furnishing solutions for homes and workspaces across Pune.</p>
+      <div class="features">
+        <div class="feature"><b>Quality</b><small>Carefully selected products</small></div>
+        <div class="feature"><b>Style</b><small>Beautiful design choices</small></div>
+        <div class="feature"><b>Service</b><small>Across Pune</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery-section" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">OUR COLLECTION</div>
+      <h2>Our Work Gallery</h2>
+      <p>Explore our furnishing work and inspiration. New photos can be added through the owner panel.</p>
+    </div>
+    <div class="gallerybar">
+      <button class="chip active" data-category="All">All</button>
+      <button class="chip" data-category="Curtain">Curtains</button>
+      <button class="chip" data-category="Blind">Blinds</button>
+      <button class="chip" data-category="Wallpaper">Wallpaper</button>
+      <button class="chip" data-category="PVC flooring">PVC Flooring</button>
+      <button class="chip" data-category="Sofa">Sofa</button>
+      <button class="chip" data-category="Mattress">Mattress</button>
+    </div>
+    <div class="gallery" id="galleryGrid">
+      <div class="empty">Our collection photos will appear here.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+  <div class="eyebrow">LET'S CREATE SOMETHING BEAUTIFUL</div>
+  <h2>Your Dream Space Starts Here.</h2>
+  <p>Talk to us about your furnishing requirements.</p>
+  <a class="btn gold" href="https://wa.me/918862057422">CHAT ON WHATSAPP</a>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">GET IN TOUCH</div>
+      <h2>Contact Us</h2>
+      <p>We would love to help you make your space beautiful.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-box">
+        <h3>SINOVA FURNISHING</h3>
+        <p>Design Beyond Imagination.</p>
+        <p><b>Address:</b><br>Sayyad Nagar, Hadapsar, Pune 28, Lane 22A</p>
+        <p><b>Service Area:</b><br>All areas of Pune</p>
+        <p><b>Email:</b><br><a href="mailto:sinovafurnishing@gmail.com">sinovafurnishing@gmail.com</a></p>
+      </div>
+      <div class="contact-box">
+        <h3>Call or WhatsApp</h3>
+        <p><b>Moin</b><br><a href="tel:+918862057422">8862057422</a></p>
+        <p><b>Shamshuddin</b><br><a href="tel:+919764015721">9764015721</a></p>
+        <p><b>Phone</b><br><a href="tel:+918669248423">8669248423</a></p>
+        <a class="btn gold" href="https://wa.me/918862057422">MESSAGE US</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="serif" style="font-size:24px">SINOVA FURNISHING</div>
+    <div>DESIGN BEYOND IMAGINATION</div>
+    <div>© 2026 SINOVA FURNISHING · PUNE</div>
+  </div>
+</footer>
+
+<!-- OWNER PANEL -->
+<button class="owner-float" onclick="openOwner()">OWNER LOGIN</button>
+
+<div class="owner-panel" id="ownerPanel">
+  <div class="owner-card">
+    <button class="btn" onclick="closeOwner()">CLOSE ×</button>
+    <h2 class="serif">Owner Dashboard</h2>
+    <div id="loginArea">
+      <p>Login to manage your gallery.</p>
+      <label>Email</label>
+      <input type="email" id="ownerEmail" placeholder="Owner email">
+      <label>Password</label>
+      <input type="password" id="ownerPassword" placeholder="Password">
+      <button class="btn gold" onclick="ownerLogin()">LOGIN</button>
+    </div>
+    <div id="manageArea" style="display:none">
+      <h3>Add Work Photos</h3>
+      <label>Choose category</label>
+      <select id="photoCategory">
+        <option value="Curtain">Curtain</option>
+        <option value="Blind">Blind</option>
+        <option value="Wallpaper">Wallpaper</option>
+        <option value="PVC flooring">PVC flooring</option>
+        <option value="Sofa">Sofa</option>
+        <option value="Mattress">Mattress</option>
+      </select>
+      <label>Select photos</label>
+      <input type="file" id="photoFiles" accept="image/*" multiple>
+      <button class="btn gold" onclick="uploadPhotos()">UPLOAD PHOTOS</button>
+      <p class="status" id="ownerStatus"></p>
+      <h3>Manage Gallery Photos</h3>
+      <div class="owner-photos" id="ownerPhotos"></div>
+      <button class="btn" onclick="ownerLogout()">LOG OUT</button>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://lgjiogcijvydspcammyz.supabase.co";
-const SUPABASE_KEY="sb_publishable_HAgxKISVNzh8ukGOJo8hfw_DgA03Vwk";
-const BUCKET="Sinovaphotos";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const cats=["Curtains","Blinds","Wallpapers","PVC Flooring","Mattress","Sofas","Decor"];
-const categories=document.getElementById("categories"),chips=document.getElementById("chips"),grid=document.getElementById("galleryGrid");
-let active="All";
+  const SUPABASE_URL = "https://lgjiogcijvydspcammyz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_HAgxKISVNzh8ukGOJo8hfw_DgA03Vwk";
+const BUCKET = "Sinovaphotos";
 
-cats.forEach(c=>{
- categories.insertAdjacentHTML("beforeend",`<div class="cat" onclick="filterCat('${c}')"><b>${c}</b><small>View photos →</small></div>`);
- document.getElementById("category").insertAdjacentHTML("beforeend",`<option>${c}</option>`);
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let selectedCategory = "All";
+let galleryPhotos = [];
+
+function closeWelcome(){
+  const welcome = document.getElementById("welcome");
+  welcome.classList.add("hide");
+  sessionStorage.setItem("sinovaWelcomeSeen","yes");
+}
+
+window.addEventListener("load",()=>{
+  if(sessionStorage.getItem("sinovaWelcomeSeen")==="yes"){
+    document.getElementById("welcome").classList.add("hide");
+  }else{
+    setTimeout(closeWelcome,4500);
+  }
+  loadGallery();
 });
-chips.insertAdjacentHTML("beforeend",`<button class="chip active" onclick="filterCat('All')">All</button>`);
-cats.forEach(c=>chips.insertAdjacentHTML("beforeend",`<button class="chip" onclick="filterCat('${c}')">${c}</button>`));
 
-window.filterCat=async function(c){active=c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.textContent===c));await loadGallery();location.hash="gallery"};
+document.querySelectorAll(".chip").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".chip").forEach(b=>b.classList.remove("active"));
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
+    renderGallery();
+  });
+});
+
 async function loadGallery(){
- grid.innerHTML='<div class="empty">Loading…</div>';
- let q=sb.from("photos").select("*").order("created_at",{ascending:false});
- if(active!=="All")q=q.eq("category",active);
- const {data,error}=await q;
- if(error){grid.innerHTML='<div class="empty">Gallery setup is not complete yet.</div>';return}
- if(!data?.length){grid.innerHTML='<div class="empty">No photos added yet.</div>';return}
- grid.innerHTML=data.map(p=>`<div class="photo"><img loading="lazy" src="${p.public_url}" alt="${p.category}"></div>`).join("");
+  const grid = document.getElementById("galleryGrid");
+  grid.innerHTML = '<div class="empty">Loading photos...</div>';
+
+  const {data,error} = await sb
+    .from("photos")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    grid.innerHTML = '<div class="empty">Gallery is temporarily unavailable.</div>';
+    console.error(error);
+    return;
+  }
+
+  galleryPhotos = data || [];
+  renderGallery();
 }
+
+function renderGallery(){
+  const grid = document.getElementById("galleryGrid");
+  grid.innerHTML = "";
+
+  const photos = selectedCategory==="All"
+    ? galleryPhotos
+    : galleryPhotos.filter(photo=>photo.category===selectedCategory);
+
+  if(!photos.length){
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No photos in this collection yet.";
+    grid.appendChild(empty);
+    return;
+  }
+
+  photos.forEach(photo=>{
+    const box = document.createElement("div");
+    box.className = "photo";
+
+    const img = document.createElement("img");
+    img.src = photo.public_url;
+    img.alt = photo.category || "Sinova furnishing work";
+    img.loading = "lazy";
+
+    box.appendChild(img);
+    grid.appendChild(box);
+  });
+}
+
+/* OWNER LOGIN */
+function openOwner(){
+  document.getElementById("ownerPanel").classList.add("show");
+}
+
+function closeOwner(){
+  document.getElementById("ownerPanel").classList.remove("show");
+}
+
+async function ownerLogin(){
+  const email = document.getElementById("ownerEmail").value.trim();
+  const password = document.getElementById("ownerPassword").value;
+  const status = document.getElementById("ownerStatus");
+
+  if(!email || !password){
+    alert("Please enter email and password.");
+    return;
+  }
+
+  const {error} = await sb.auth.signInWithPassword({email,password});
+
+  if(error){
+    alert("Login failed: " + error.message);
+    return;
+  }
+
+  document.getElementById("loginArea").style.display = "none";
+  document.getElementById("manageArea").style.display = "block";
+  status.textContent = "Login successful.";
+  refreshOwner();
+}
+
 async function refreshOwner(){
- const {data:{session}}=await sb.auth.getSession();
- document.getElementById("loginBox").style.display=session?"none":"block";
- document.getElementById("ownerPanel").style.display=session?"block":"none";
- if(session)loadOwnerPhotos();
+  const {data,error} = await sb
+    .from("photos")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  const container = document.getElementById("ownerPhotos");
+  container.innerHTML = "";
+
+  if(error){
+    document.getElementById("ownerStatus").textContent = error.message;
+    return;
+  }
+
+  (data || []).forEach(photo=>{
+    const box = document.createElement("div");
+    box.className = "owner-photo";
+
+    const img = document.createElement("img");
+    img.src = photo.public_url;
+    img.alt = photo.category || "Work photo";
+
+    const button = document.createElement("button");
+    button.textContent = "DELETE PHOTO";
+    button.addEventListener("click",()=>deletePhoto(photo));
+
+    box.appendChild(img);
+    box.appendChild(button);
+    container.appendChild(box);
+  });
 }
-document.getElementById("loginBtn").onclick=async()=>{
- const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
- const s=document.getElementById("loginStatus");s.textContent="Logging in…";
- const {error}=await sb.auth.signInWithPassword({email,password});s.textContent=error?error.message:"Login successful";await refreshOwner();
-};
-document.getElementById("logoutBtn").onclick=async()=>{await sb.auth.signOut();await refreshOwner()};
-document.getElementById("uploadBtn").onclick=async()=>{
- const fs=[...document.getElementById("files").files],cat=document.getElementById("category").value,s=document.getElementById("uploadStatus");
- if(!fs.length){s.textContent="Pehle photos select karo.";return}
- s.textContent="Uploading…";
- let done=0;
- for(const f of fs){
-   const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-   const path=`${cat}/${Date.now()}_${Math.random().toString(36).slice(2)}_${safe}`;
-   const up=await sb.storage.from(BUCKET).upload(path,f,{contentType:f.type,upsert:false});
-   if(up.error){s.textContent=up.error.message;return}
-   const publicUrl=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-   const ins=await sb.from("photos").insert({category:cat,file_path:path,public_url:publicUrl});
-   if(ins.error){await sb.storage.from(BUCKET).remove([path]);s.textContent=ins.error.message;return}
-   done++;
- }
- s.textContent=`${done} photo(s) uploaded.`;
- document.getElementById("files").value="";
- await loadGallery();await loadOwnerPhotos();
-};
-async function loadOwnerPhotos(){
- const el=document.getElementById("ownerPhotos");el.innerHTML="Loading…";
- const {data,error}=await sb.from("photos").select("*").order("created_at",{ascending:false});
- if(error){el.textContent=error.message;return}
- el.innerHTML=(data||[]).map(p=>`<div class="ownerphoto"><img src="${p.public_url}" alt="${p.category}"><button class="del" onclick="delPhoto('${p.id}',${JSON.stringify(p.file_path)})">Delete</button></div>`).join("")||"<div style='color:#888'>No photos yet.</div>";
+
+/* UPLOAD PHOTOS */
+async function uploadPhotos(){
+  const files = document.getElementById("photoFiles").files;
+  const category = document.getElementById("photoCategory").value;
+  const status = document.getElementById("ownerStatus");
+
+  if(!files || !files.length){
+    status.textContent = "Please select at least one photo.";
+    return;
+  }
+
+  status.textContent = "Uploading photos...";
+
+  for(const file of files){
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    const folder = category==="PVC flooring" ? "PVC floating" : category;
+    const path = folder + "/" + Date.now() + "-" + safeName;
+
+    const {error:uploadError} = await sb.storage
+      .from(BUCKET)
+      .upload(path,file,{upsert:false});
+
+    if(uploadError){
+      status.textContent = "Upload error: " + uploadError.message;
+      continue;
+    }
+
+    const {data:publicData} = sb.storage
+      .from(BUCKET)
+      .getPublicUrl(path);
+
+    const {error:insertError} = await sb
+      .from("photos")
+      .insert({
+        category:category,
+        file_path:path,
+        public_url:publicData.publicUrl
+      });
+
+    if(insertError){
+      status.textContent = "Photo uploaded, but database save failed: " + insertError.message;
+      continue;
+    }
+  }
+
+  document.getElementById("photoFiles").value = "";
+  status.textContent = "Upload process finished.";
+  await loadGallery();
+  await refreshOwner();
 }
-window.delPhoto=async(id,path)=>{
- if(!confirm("Delete this photo?"))return;
- const a=await sb.storage.from(BUCKET).remove([path]);if(a.error){alert(a.error.message);return}
- const b=await sb.from("photos").delete().eq("id",id);if(b.error){alert(b.error.message);return}
- await loadGallery();await loadOwnerPhotos();
-};
-sb.auth.onAuthStateChange(()=>refreshOwner());
-document.getElementById("year").textContent=new Date().getFullYear();
-loadGallery();refreshOwner();
+
+/* DELETE PHOTO */
+async function deletePhoto(photo){
+  if(!confirm("Are you sure you want to delete this photo?")) return;
+
+  const status = document.getElementById("ownerStatus");
+  status.textContent = "Deleting photo...";
+
+  const {error:storageError} = await sb.storage
+    .from(BUCKET)
+    .remove([photo.file_path]);
+
+  if(storageError){
+    status.textContent = "Storage delete failed: " + storageError.message;
+    return;
+  }
+
+  const {error:dbError} = await sb
+    .from("photos")
+    .delete()
+    .eq("id",photo.id);
+
+  if(dbError){
+    status.textContent = "Photo file deleted, but database update failed: " + dbError.message;
+    return;
+  }
+
+  status.textContent = "Photo deleted successfully.";
+  await loadGallery();
+  await refreshOwner();
+}
+
+/* LOG OUT */
+async function ownerLogout(){
+  await sb.auth.signOut();
+  document.getElementById("manageArea").style.display = "none";
+  document.getElementById("loginArea").style.display = "block";
+  document.getElementById("ownerPhotos").innerHTML = "";
+  document.getElementById("ownerPassword").value = "";
+  document.getElementById("ownerStatus").textContent = "Logged out.";
+}
+
 </script>
 </body>
 </html>
